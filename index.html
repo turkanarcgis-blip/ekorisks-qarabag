@@ -1,561 +1,337 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="az">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EcoRisks Qarabağ — Birgə elmi tədqiqat layihəsi</title>
-  <meta name="description" content="Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi.">
-  <meta property="og:title" content="EcoRisks Qarabağ">
-  <meta property="og:description" content="Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında ekoloji risk və təhlükələrin rəqəmsal tədqiqi.">
-  <meta property="og:type" content="website">
-  <meta name="theme-color" content="#123326">
-  <style>
-    :root {
-      --paper: #f5f3ec;
-      --surface: #fffdf8;
-      --card: #f8faf6;
-      --ink: #1b2a22;
-      --body: #3c4d42;
-      --muted: #65766b;
-      --line: #dfe4da;
-      --green: #1f5a3d;
-      --green-deep: #123326;
-      --green-soft: #e8f0e9;
-      --gold: #b07d25;
-      --gold-soft: #fbf3e2;
-      --radius: 18px;
-      --shadow: 0 18px 50px rgba(18, 51, 38, 0.08);
-      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--body);
-      font-family: var(--sans);
-      font-size: 1rem;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-
-    a {
-      color: var(--green);
-      text-underline-offset: 0.18em;
-      text-decoration-thickness: 1px;
-    }
-
-    a:hover { color: var(--gold); }
-
-    :focus-visible {
-      outline: 3px solid var(--gold);
-      outline-offset: 3px;
-      border-radius: 4px;
-    }
-
-    ::selection {
-      background: var(--gold);
-      color: #fff;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: 1rem;
-      top: -100%;
-      z-index: 10;
-      padding: 0.75rem 1rem;
-      background: var(--surface);
-      color: var(--ink);
-      border-radius: 10px;
-      font-weight: 600;
-      box-shadow: var(--shadow);
-    }
-
-    .skip-link:focus { top: 1rem; }
-
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding: clamp(3.5rem, 8vw, 6.5rem) 1.5rem clamp(4.5rem, 9vw, 7rem);
-      background:
-        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.09), transparent 42%),
-        radial-gradient(circle at 88% 0%, rgba(176, 125, 37, 0.24), transparent 38%),
-        linear-gradient(135deg, #0d281c 0%, #16422e 55%, #1f5a3d 100%);
-      color: #f2f8f3;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        repeating-radial-gradient(circle at 12% 110%, transparent 0 26px, rgba(255, 255, 255, 0.035) 27px 28px),
-        repeating-radial-gradient(circle at 95% -10%, transparent 0 34px, rgba(255, 255, 255, 0.03) 35px 36px);
-      mask-image: linear-gradient(to bottom, #000, transparent 85%);
-    }
-
-    .hero__inner {
-      position: relative;
-      z-index: 1;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      margin: 0 0 1.5rem;
-      color: #cfe2d4;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 2.6rem;
-      height: 1px;
-      background: var(--gold);
-      flex: none;
-    }
-
-    .hero h1 {
-      max-width: 22ch;
-      margin: 0;
-      font-family: var(--serif);
-      font-size: clamp(2rem, 4.6vw, 3.5rem);
-      font-weight: 600;
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-
-    .hero__chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 1.9rem;
-    }
-
-    .chip {
-      padding: 0.35rem 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e8f2ea;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      backdrop-filter: blur(4px);
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: 250px minmax(0, 1fr);
-      gap: 3.5rem;
-      align-items: start;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 3rem 1.5rem 2rem;
-    }
-
-    .toc {
-      position: sticky;
-      top: 2rem;
-      padding: 1.5rem;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 10px 30px rgba(18, 51, 38, 0.05);
-    }
-
-    .toc__title {
-      margin: 0 0 0.9rem;
-      color: var(--muted);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
-
-    .toc ol {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: toc;
-      display: grid;
-      gap: 0.2rem;
-    }
-
-    .toc li a {
-      display: flex;
-      gap: 0.65rem;
-      padding: 0.55rem 0.65rem;
-      border-radius: 10px;
-      color: var(--ink);
-      font-size: 0.9rem;
-      line-height: 1.35;
-      text-decoration: none;
-      transition: background-color 160ms ease, color 160ms ease;
-    }
-
-    .toc li a::before {
-      counter-increment: toc;
-      content: counter(toc, decimal-leading-zero);
-      flex: none;
-      padding-top: 0.12rem;
-      color: var(--gold);
-      font-size: 0.72rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .toc li a:hover {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    main { min-width: 0; }
-
-    .section {
-      margin-bottom: 1.5rem;
-      padding: clamp(1.5rem, 3vw, 2.75rem);
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: 0 6px 22px rgba(18, 51, 38, 0.04);
-      scroll-margin-top: 2rem;
-    }
-
-    .section:last-child { margin-bottom: 0; }
-
-    .section h2 {
-      display: flex;
-      align-items: baseline;
-      gap: 0.85rem;
-      margin: 0 0 1.35rem;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
-      font-weight: 600;
-      line-height: 1.25;
-      letter-spacing: -0.01em;
-      text-wrap: balance;
-    }
-
-    .section-num {
-      flex: none;
-      padding: 0.22rem 0.5rem;
-      border: 1px solid rgba(176, 125, 37, 0.35);
-      border-radius: 8px;
-      background: var(--gold-soft);
-      color: var(--gold);
-      font-family: var(--sans);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-    }
-
-    .section p {
-      margin: 0 0 1rem;
-      color: var(--body);
-    }
-
-    .section p:last-child { margin-bottom: 0; }
-
-    .project-title {
-      margin: 0;
-      color: var(--green-deep);
-      font-family: var(--serif);
-      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
-      line-height: 1.5;
-    }
-
-    .steps {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      counter-reset: step;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .steps li {
-      position: relative;
-      counter-increment: step;
-      padding: 1rem 1.1rem 1rem 3.5rem;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      color: var(--body);
-    }
-
-    .steps li::before {
-      content: counter(step);
-      position: absolute;
-      left: 1rem;
-      top: 1rem;
-      display: grid;
-      place-items: center;
-      width: 1.7rem;
-      height: 1.7rem;
-      border-radius: 50%;
-      background: var(--green);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-
-    .results {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .results li {
-      position: relative;
-      padding-left: 1.8rem;
-      color: var(--body);
-    }
-
-    .results li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0.58em;
-      width: 0.55rem;
-      height: 0.55rem;
-      border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 0 4px rgba(176, 125, 37, 0.14);
-    }
-
-    .org-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 1.1rem;
-      padding: 1.25rem;
-      background: linear-gradient(135deg, var(--green-soft), var(--surface));
-      border: 1px solid var(--line);
-      border-radius: 14px;
-    }
-
-    .org-card__mark {
-      flex: none;
-      display: grid;
-      place-items: center;
-      width: 3rem;
-      height: 3rem;
-      border-radius: 12px;
-      background: var(--green);
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
-    .org-card p {
-      margin: 0;
-      line-height: 1.55;
-    }
-
-    .org-card strong {
-      display: block;
-      margin-bottom: 0.15rem;
-      color: var(--ink);
-      font-size: 1.05rem;
-    }
-
-    .site-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0.75rem 2rem;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 1.5rem 3rem;
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .site-footer p { margin: 0; }
-
-    @media (max-width: 880px) {
-      .layout {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        padding-top: 2rem;
-      }
-
-      .toc { position: static; }
-
-      .toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-
-    @media (max-width: 560px) {
-      .toc ol { grid-template-columns: 1fr; }
-
-      .hero { padding-bottom: 3.5rem; }
-
-      .steps li { padding-left: 3.25rem; }
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #0e1511;
-        --surface: #151f19;
-        --card: #1a2720;
-        --ink: #e9f1eb;
-        --body: #c2d0c6;
-        --muted: #9aada0;
-        --line: #2b3b31;
-        --green: #7cc79a;
-        --green-deep: #e2f3e7;
-        --green-soft: #1d2f24;
-        --gold: #d9b465;
-        --gold-soft: #2b2417;
-        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-      }
-
-      .hero {
-        background:
-          radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.06), transparent 42%),
-          radial-gradient(circle at 88% 0%, rgba(217, 180, 101, 0.18), transparent 38%),
-          linear-gradient(135deg, #081810 0%, #0f2a1d 55%, #16422e 100%);
-      }
-
-      .steps li::before { color: #0e1511; }
-
-      .org-card__mark { color: #0e1511; }
-    }
-
-    @media print {
-      body { background: #fff; color: #000; }
-
-      .hero {
-        padding: 1.5rem 0;
-        background: #fff;
-        color: #000;
-      }
-
-      .hero::after,
-      .toc,
-      .skip-link { display: none; }
-
-      .eyebrow { color: #333; }
-
-      .layout {
-        display: block;
-        padding: 1.5rem 0;
-      }
-
-      .section {
-        break-inside: avoid;
-        box-shadow: none;
-        border-color: #ccc;
-        margin-bottom: 1rem;
-      }
-
-      .chip { border-color: #999; color: #000; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
-    }
-  </style>
+  <title>Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi — EkoRisk Qarabağ</title>
+  <meta name="description" content="Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risklərin rəqəmsal tədqiqi — MVP">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
-  <a class="skip-link" href="#main">Məzmuna keç</a>
+<div class="app">
 
-  <header class="hero">
-    <div class="hero__inner">
-      <p class="eyebrow">Birgə elmi tədqiqat layihəsi</p>
-      <h1>Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi</h1>
-      <div class="hero__chips" aria-label="Layihənin əsas mövzuları">
-        <span class="chip">Süni intellekt</span>
-        <span class="chip">Məsafədən zondlama</span>
-        <span class="chip">ArcGIS</span>
-        <span class="chip">Landsat və Sentinel-2</span>
-        <span class="chip">Ekoloji risk</span>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30">
+          <polygon points="16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <polygon points="16,9 23,13 23,20 16,24 9,20 9,13" fill="none" stroke="currentColor" stroke-width="1" opacity=".65"/>
+          <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title" data-i18n="projectFull">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi</div>
+        <div class="brand-sub"><span class="brand-platform" data-i18n="appTitle">EkoRisk Qarabağ</span><span class="brand-dot">·</span><span data-i18n="appSub">Peyk monitorinqi və ekoloji risk analitikası platforması</span></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="badge badge-demo" data-i18n="demoBadge">MVP · Demo məlumat</span>
+      <div class="lang-switch" role="group" aria-label="Dil">
+        <button type="button" data-lang="az" class="active">AZ</button>
+        <button type="button" data-lang="en">EN</button>
       </div>
     </div>
   </header>
 
-  <div class="layout">
-    <aside class="toc" aria-label="Mündəricat">
-      <p class="toc__title">Mündəricat</p>
-      <ol>
-        <li><a href="#ad">Layihənin adı</a></li>
-        <li><a href="#meqsed">Məqsəd və qısa məzmun</a></li>
-        <li><a href="#fealiyyetler">Konkret fəaliyyətlər</a></li>
-        <li><a href="#netijeler">Gözlənilən nəticələr</a></li>
-        <li><a href="#mesul">Məsul müəssisə</a></li>
-      </ol>
-    </aside>
+  <nav class="tabs" aria-label="Bölmələr">
+    <button class="tab active" data-view="about"><span class="tab-num">01</span><span data-i18n="tabAbout">Layihə haqqında</span></button>
+    <button class="tab" data-view="map"><span class="tab-num">02</span><span data-i18n="tabMap">Xəritə</span></button>
+    <button class="tab" data-view="model"><span class="tab-num">03</span><span data-i18n="tabModel">Risk modeli</span></button>
+    <button class="tab" data-view="dynamics"><span class="tab-num">04</span><span data-i18n="tabDynamics">Dinamika</span></button>
+    <button class="tab" data-view="data"><span class="tab-num">05</span><span data-i18n="tabData">Məlumat bazası</span></button>
+    <button class="tab" data-view="report"><span class="tab-num">06</span><span data-i18n="tabReport">Hesabat</span></button>
+    <div class="tabs-spacer"></div>
+    <div class="status-pill"><span class="dot"></span><span data-i18n="liveModel">Canlı model</span></div>
+  </nav>
 
-    <main id="main">
-      <section class="section" id="ad">
-        <h2><span class="section-num">01</span>Layihənin adı</h2>
-        <p class="project-title">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi</p>
-      </section>
+  <main class="main">
 
-      <section class="section" id="meqsed">
-        <h2><span class="section-num">02</span>Layihənin məqsədi və qısa məzmunu</h2>
-        <p>Layihənin əsas məqsədi süni intellekt, məsafədən zondlama və ArcGIS metodlarından istifadə etməklə, peyk təsvirləri əsasında təbii və antropogen landşaftların sərhədlərini avtomatik müəyyənləşdirmək, antropogen təsirlər nəticəsində yaranmış seliteb, texnogen, aqrolandşaftların ekocoğrafi şəraitini qiymətləndirmək, onların yarada biləcəkləri risk və təhlükələri araşdırmaqdır. Tədqiqat ilk dəfə olaraq işğaldan əvvəl, işğal müddətində və işğaldan sonrakı dövrlərdə fərqli antropogen mühitlərin müqayisəli təhlilini əhatə edəcəkdir.</p>
-        <p>Tədqiqatda əsas məlumat mənbəyi ədəbiyyat, fond, kartoqrafik materiallar, o cümlədən peyk şəkilləridir. Geoloji, geomorfoloji, iqlim məlumatları həmçinin Rəqəmsal Yüksəklik Modeli əsasında sel, sürüşmə, uçqun, qar uçqunu və s. kimi təhlükəli təbiət hadisələri qiymətləndiriləcəkdir. Bununla yanaşı Landsat (Landsat 5 TM, Landsat 8 OLI və Landsat 9 OLI) və Sentinel-2 peyk təsvirləri vasitəsilə əsas baza 1990-cı il götürməklə, işğaldan öncə, işğal zamanı və işğaldan sonrakı dövrlərin 30 m dəqiqliklə tarixi dəyişiklikləri, Sentinel-2 peyk şəkillərindən 10 m dəqiqliklə bitki örtüyü, tikinti və su dəyişiklikləri təhlil ediləcəkdir.</p>
-        <p>Təbii və antropogen landşaftların sərhədlərinin ilkin ayrılması üçün ağ-qara, multispektral şəkillərdən və müvafiq indekslərin təhlillərindən istifadə ediləcək, təbii landşaftlarda yarada biləcək təsirlər də öyrəniləcəkdir. Müxtəlif risk faktorları olan (sel, sürüşmə, meşə itkisi, meşənin və çayların antropogen yüklənmə dərəcəsi, dağ-mədən sənayesi və s.) çəki əmsallarından təhlil edilərək əldə olunan nəticələr uyğunlaşdırıldıqdan sonra bütün göstəricilər Weighted Overlay funksiyası ilə təhlil edilərək “Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının ekosistemlərinin ekoloji risk və təhlükə” xəritəsi tərtib ediləcəkdir.</p>
-      </section>
+    <!-- ================= MAP ================= -->
+    <section class="view" id="view-map">
+      <div class="map-shell">
+        <div id="map" role="application" aria-label="Ekoloji risk xəritəsi"></div>
 
-      <section class="section" id="fealiyyetler">
-        <h2><span class="section-num">03</span>Həyata keçirilməsi nəzərdə tutulan konkret fəaliyyətlər</h2>
-        <ol class="steps">
-          <li>Tədqiqat sahəsi üçün tarixi (inkişafdan əvvəlki), inkişaf dövrləri və müasir kartoqrafik materialların, statistik məlumatların, hidrometeoroloji göstəricilərin və mövcud ətraf mühit hesabatlarının vahid rəqəmsal məlumat bazasında toplanması.</li>
-          <li>Sentinel, Landsat (Landsat 5 TM, Landsat 8 OLI və Landsat 9 OLI) peyk təsvirlərinə əsaslanaraq uzunmüddətli dəyişikliklərin monitorinqi (dəyişikliyin aşkarlanması). Xüsusilə, SAVI (bitki örtüyünün tənzimləmə indeksi), NDMI (Normallaşdırılmış Fərq Rütubət İndeksi), NDWI (Normallaşdırılmış Fərq Su İndeksi), NDVI (Normallaşdırılmış Fərq Bitki İndeksi), NDBI (Normallaşdırılmış Tikinti İndeksi), LST (Yer səthinin temperaturu) və torpaq istifadəsi dəyişikliyi dinamikasının hesablanması.</li>
-          <li>Qanunsuz mədən sahələrinin (məsələn, Söyüdlü, Vejnəli və s.), yandırılmış və məhv edilmiş meşələrin, məhv edilmiş infrastrukturun coğrafi informasiya sistemlərində (ArcGIS/QGIS) dəqiq koordinatları ilə xəritələşdirilməsi.</li>
-          <li>Toplanan məlumatlara əsasən torpaq eroziyası, sürüşmə zonaları, səhralaşma riski və biomüxtəlifliyin itirilməsinin rəqəmsallaşdırılması.</li>
-          <li>Əldə olunan bütün göstəricilər təhlil edildikdən sonra çox aşağı, aşağı, orta, yüksək və kritik ekoloji risk ərazilərinin müəyyən edilməsi.</li>
-        </ol>
-      </section>
+        <aside class="map-side map-side--left">
+          <div class="panel-block">
+            <div class="panel-head">
+              <span data-i18n="layers">Qatlar</span>
+              <span class="panel-hint" data-i18n="layersHint">təhlil qatı</span>
+            </div>
+            <div class="layer-list" id="layerList"></div>
+          </div>
+          <div class="panel-block">
+            <div class="panel-head"><span data-i18n="legend">Legenda</span></div>
+            <div class="legend" id="legend"></div>
+            <div class="dist-bar" id="classBar" aria-hidden="true"></div>
+            <div class="dist-caption" id="classCaption"></div>
+          </div>
+        </aside>
 
-      <section class="section" id="netijeler">
-        <h2><span class="section-num">04</span>Gözlənilən nəticələr</h2>
-        <ul class="results">
-          <li>Şərqi Zəngəzur və Qarabağ iqtisadi rayonlarının inkişafı və bərpasından əvvəlki dövrləri əhatə edən peyk görüntüləri, topoqrafik o cümlədən tematik xəritələri özündə birləşdirən strukturlaşdırılmış rəqəmsal verilənlər bazasının yaradılması.</li>
-          <li>Meşələrin deqradasiyasını (NDVI dinamikası, SAVI (bitki örtüyünün tənzimləmə indeksi), NDMI (Normallaşdırılmış Fərq Rütubət İndeksi)), su hövzələrinin çirklənmə səviyyələrini (NDWI və hidrokimyəvi analiz), qanunsuz mədən sahələrini, torpaq eroziyasını və sürüşmə zonalarını əks etdirən tematik GIS xəritələrinin tərtibi.</li>
-          <li>Rəqəmsal göstəricilərdən istifadə edərək təbii landşaft dəyişikliklərinin, meşə itkisinin, kənd təsərrüfatı və infrastruktur təzyiqinin məkan-zaman dinamikasının müəyyən edilməsi.</li>
-          <li>Torpaq və suyun çirklənməsi ssenarilərinin, eroziya, sürüşmə potensialının və biomüxtəlifliyin bərpa potensialının analitik qiymətləndirilməsi.</li>
-          <li>Ekoloji kritik risk zonalarında bərpa işləri, meşəsalma və dayanıqlı infrastrukturun planlaşdırılması üçün dövlət müəssisələrinə elmi əsaslandırılmış rəqəmsal bazanın təqdim edilməsi.</li>
-        </ul>
-      </section>
+        <aside class="map-side map-side--right">
+          <div class="kpi-strip">
+            <div class="kpi">
+              <div class="kpi-value" id="kpiArea">—</div>
+              <div class="kpi-label" data-i18n="kpiArea">Tədqiqat sahəsi, km²</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-value" id="kpiHigh">—</div>
+              <div class="kpi-label" data-i18n="kpiHigh">Yüksək + kritik, %</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-value" id="kpiCritical">—</div>
+              <div class="kpi-label" data-i18n="kpiCritical">Kritik zona, km²</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-value" id="kpiMining">—</div>
+              <div class="kpi-label" data-i18n="kpiMining">Mədən sahəsi</div>
+            </div>
+          </div>
 
-      <section class="section" id="mesul">
-        <h2><span class="section-num">05</span>Layihənin hazırlanması və həyata keçirilməsi üzrə məsul müəssisə (təşkilat)</h2>
-        <div class="org-card">
-          <span class="org-card__mark" aria-hidden="true">BDU</span>
-          <p>
-            <strong>Bakı Dövlət Universiteti</strong>
-            Ekologiya və torpaqşünaslıq fakültəsi<br>
-            Coğrafi ekologiya kafedrası
-          </p>
+          <div class="panel-block">
+            <div class="panel-head"><span data-i18n="topDistricts">Ən riskli rayonlar</span></div>
+            <div class="rank-list" id="topDistricts"></div>
+          </div>
+
+          <div class="panel-block panel-block--detail">
+            <div class="panel-head"><span data-i18n="selectedDistrict">Seçilmiş rayon</span></div>
+            <div id="districtDetail" class="detail-empty" data-i18n="selectDistrict">Xəritədən rayon seçin</div>
+          </div>
+        </aside>
+
+        <div class="map-note">
+          <span class="map-note-dot"></span>
+          <span data-i18n="aoiNote">Təxmini tədqiqat konturu · sintetik demo göstəriciləri</span>
         </div>
-      </section>
-    </main>
-  </div>
+        <button class="map-reset" id="btnReset" type="button" data-i18n="resetView">Kontura qayıt</button>
+      </div>
+    </section>
 
-  <footer class="site-footer">
-    <p>Birgə elmi tədqiqat layihəsi · EcoRisks Qarabağ</p>
-    <p>Bakı Dövlət Universiteti</p>
+    <!-- ================= MODEL ================= -->
+    <section class="view" id="view-model">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="modelEyebrow">Çəkili üst-üstə qoyma</div>
+          <h1 data-i18n="modelTitle">Risk modelinin kalibrlənməsi</h1>
+          <p class="page-sub" data-i18n="modelSub">Faktor çəkilərini dəyişin — xəritə, rayon reytinqi və hesabat real vaxtda yenilənir.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" id="btnModelReset" type="button" data-i18n="resetWeights">Sıfırla</button>
+          <button class="btn btn-primary" id="btnModelApply" type="button" data-i18n="applyModel">Xəritəyə tətbiq et</button>
+        </div>
+      </div>
+
+      <div class="model-grid">
+        <div class="model-side">
+        <div class="card card-weights">
+          <div class="card-head">
+            <h2 data-i18n="factorWeights">Faktor çəkiləri</h2>
+            <span class="mono muted" id="weightTotal">100%</span>
+          </div>
+          <div id="weightSliders" class="weight-sliders"></div>
+          <div class="preset-row" id="presetRow"></div>
+          <p class="fineprint" data-i18n="normalizeNote">Çəkilər avtomatik 100%-ə normallaşdırılır. Yekun indeks 0–100 şkalasındadır.</p>
+        </div>
+
+        <div class="card card-result">
+          <div class="card-head">
+            <h2 data-i18n="modelResult">Model nəticəsi</h2>
+            <span class="chip" id="modelMean">—</span>
+          </div>
+          <div class="model-kpis" id="modelKpis"></div>
+          <div class="legend legend--inline" id="modelLegend"></div>
+          <p class="fineprint" data-i18n="classNote">Sinif hədləri cari çəkilər üzrə təbii qırılmalarla (Jenks) hesablanır.</p>
+        </div>
+        </div>
+
+        <div class="card card-chart">
+          <div class="card-head">
+            <h2 data-i18n="districtRanking">Rayon reytinqi</h2>
+            <span class="panel-hint" data-i18n="riskIndex">risk indeksi 0–100</span>
+          </div>
+          <div class="chart-box chart-box--rank"><canvas id="rankChart"></canvas></div>
+        </div>
+
+        <div class="card card-table">
+          <div class="card-head">
+            <h2 data-i18n="districtTable">Rayonlar üzrə göstəricilər</h2>
+            <button class="btn btn-mini" id="btnExportCsv" type="button" data-i18n="exportCsv">CSV</button>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="districtTable">
+              <thead>
+                <tr>
+                  <th data-i18n="thDistrict">Rayon</th>
+                  <th data-i18n="thClass">Sinif</th>
+                  <th class="num" data-i18n="thRisk">Risk</th>
+                  <th class="num" data-i18n="thRiskArea">Riskli sahə, km²</th>
+                  <th data-i18n="thDriver">Əsas amil</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DYNAMICS ================= -->
+    <section class="view" id="view-dynamics">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="dynEyebrow">1990 → 2024</div>
+          <h1 data-i18n="dynTitle">Spektral indekslərin dinamikası</h1>
+          <p class="page-sub" data-i18n="dynSub">İşğaldan əvvəl, işğal dövrü və post-konflikt bərpa mərhələlərinin müqayisəli təhlili.</p>
+        </div>
+        <div class="phase-legend" id="phaseLegend"></div>
+      </div>
+
+      <div class="dyn-grid">
+        <div class="card card-chart card-chart--wide">
+          <div class="card-head">
+            <div class="chip-row" id="indexChips"></div>
+            <select id="districtSelect" class="select" aria-label="Rayon"></select>
+          </div>
+          <div class="delta-row" id="deltaRow"></div>
+          <div class="chart-box"><canvas id="indexChart"></canvas></div>
+        </div>
+
+        <div class="card card-side">
+          <div class="card-head"><h2 data-i18n="indexInfo">İndeks haqqında</h2></div>
+          <div id="indexInfo" class="index-info"></div>
+          <div class="phase-list" id="phaseList"></div>
+        </div>
+
+        <div class="card card-chart card-chart--wide">
+          <div class="card-head">
+            <h2 data-i18n="landCover">Torpaq örtüyü balansı</h2>
+            <span class="panel-hint" data-i18n="areaKm2">sahə, km²</span>
+          </div>
+          <div class="chart-box chart-box--lc"><canvas id="landCoverChart"></canvas></div>
+        </div>
+
+        <div class="card card-table">
+          <div class="card-head"><h2 data-i18n="landCoverChange">1990–2024 dəyişikliyi</h2></div>
+          <table class="data-table data-table--compact" id="landCoverTable">
+            <thead>
+              <tr>
+                <th data-i18n="thCategory">Kateqoriya</th>
+                <th class="num" data-i18n="thDelta">Dəyişiklik, km²</th>
+                <th class="num" data-i18n="thDeltaPct">Dəyişiklik, %</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="hotspot-list" id="hotspotList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DATA ================= -->
+    <section class="view" id="view-data">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="dataEyebrow">Rəqəmsal baza</div>
+          <h1 data-i18n="dataTitle">Məlumat mənbələri və metodologiya</h1>
+          <p class="page-sub" data-i18n="dataSub">Landsat, Sentinel-2, topoqrafik və hidrometeoroloji məlumatların vahid kataloqu.</p>
+        </div>
+        <div class="catalog-stat">
+          <div class="catalog-stat-value" id="sceneCount">—</div>
+          <div class="catalog-stat-label" data-i18n="scenes">peyk səhnəsi</div>
+        </div>
+      </div>
+
+      <div class="data-grid">
+        <div class="card card-table card-table--wide">
+          <div class="card-head"><h2 data-i18n="catalogTitle">Məlumat kataloqu</h2></div>
+          <div class="table-scroll">
+            <table class="data-table" id="catalogTable">
+              <thead>
+                <tr>
+                  <th data-i18n="thDataset">Məlumat dəsti</th>
+                  <th data-i18n="thType">Tip</th>
+                  <th data-i18n="thPeriod">Dövr</th>
+                  <th data-i18n="thResolution">Həll qabiliyyəti</th>
+                  <th class="num" data-i18n="thScenes">Səhnə</th>
+                  <th data-i18n="thStatus">Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="methodsTitle">İndeks metodları</h2></div>
+          <div class="method-grid" id="methodGrid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="miningTitle">Mədən sahələri</h2></div>
+          <div class="mining-list" id="miningList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REPORT ================= -->
+    <section class="view" id="view-report">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="reportEyebrow">Avtomatik hesabat</div>
+          <div class="report-project" data-i18n="projectFull">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi</div>
+          <h1 data-i18n="reportTitle">Tədqiqat nəticələrinin xülasəsi</h1>
+          <p class="page-sub" id="reportMeta">—</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-ghost" id="btnGeoJson" href="/api/export/risk.geojson" download data-i18n="exportGeo">GeoJSON</a>
+          <a class="btn btn-ghost" id="btnCsvReport" href="/api/export/districts.csv" download data-i18n="exportCsv">CSV</a>
+          <button class="btn btn-primary" id="btnPrint" type="button" data-i18n="print">Çap / PDF</button>
+        </div>
+      </div>
+
+      <div class="report-kpis" id="reportKpis"></div>
+      <div class="report-body" id="reportBody"></div>
+      <div class="report-foot" id="reportFoot"></div>
+    </section>
+
+
+    <!-- ================= ABOUT ================= -->
+    <section class="view active" id="view-about">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow" data-i18n="aboutEyebrow">Layihə</div>
+          <h1 data-i18n="aboutTitle">Layihə haqqında</h1>
+          <p class="page-sub" data-i18n="aboutSub">Məqsəd, vəzifələr, metodologiya və gözlənilən nəticələr.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" id="btnAboutMap" type="button" data-i18n="aboutCta">Xəritəyə keç</button>
+        </div>
+      </div>
+
+      <div class="card about-hero" id="aboutHero"></div>
+      <div class="card about-card about-goal" id="aboutGoalCard"></div>
+      <div class="about-grid">
+        <div class="card about-card" id="aboutTasksCard"></div>
+        <div class="card about-card" id="aboutExpectedCard"></div>
+      </div>
+      <div class="card about-card" id="aboutMethodsCard"></div>
+      <div class="card about-card" id="aboutPhasesCard"></div>
+      <p class="about-note" data-i18n="aboutMvpNote">Bu MVP layihə təsvirindəki iş axınını sintetik məlumatlar üzərində nümayiş etdirir; tam tədqiqatda Landsat və Sentinel-2 məlumatları real olaraq emal olunur.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <span data-i18n="footerLeft">Bakı Dövlət Universiteti · Coğrafi ekologiya kafedrası</span>
+    <span class="footer-sep">/</span>
+    <span data-i18n="footerRight">EkoRisk Qarabağ · MVP v0.1 · sintetik demo məlumatları</span>
   </footer>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/chart.umd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/static-api.js"></script>
+<script src="js/app.js?v=9"></script>
 </body>
 </html>
