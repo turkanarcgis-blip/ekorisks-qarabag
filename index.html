@@ -3,64 +3,559 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EcoRisks Qarabağ</title>
-  <meta name="description" content="EcoRisks Qarabağ sənədləşmə saytı">
+  <title>EcoRisks Qarabağ — Birgə elmi tədqiqat layihəsi</title>
+  <meta name="description" content="Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi.">
+  <meta property="og:title" content="EcoRisks Qarabağ">
+  <meta property="og:description" content="Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında ekoloji risk və təhlükələrin rəqəmsal tədqiqi.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#123326">
   <style>
-    :root { color-scheme: light dark; }
+    :root {
+      --paper: #f5f3ec;
+      --surface: #fffdf8;
+      --card: #f8faf6;
+      --ink: #1b2a22;
+      --body: #3c4d42;
+      --muted: #65766b;
+      --line: #dfe4da;
+      --green: #1f5a3d;
+      --green-deep: #123326;
+      --green-soft: #e8f0e9;
+      --gold: #b07d25;
+      --gold-soft: #fbf3e2;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(18, 51, 38, 0.08);
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
     * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
-      min-height: 100vh;
+      background: var(--paper);
+      color: var(--body);
+      font-family: var(--sans);
+      font-size: 1rem;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a {
+      color: var(--green);
+      text-underline-offset: 0.18em;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover { color: var(--gold); }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    ::selection {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -100%;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .skip-link:focus { top: 1rem; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(3.5rem, 8vw, 6.5rem) 1.5rem clamp(4.5rem, 9vw, 7rem);
+      background:
+        radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.09), transparent 42%),
+        radial-gradient(circle at 88% 0%, rgba(176, 125, 37, 0.24), transparent 38%),
+        linear-gradient(135deg, #0d281c 0%, #16422e 55%, #1f5a3d 100%);
+      color: #f2f8f3;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        repeating-radial-gradient(circle at 12% 110%, transparent 0 26px, rgba(255, 255, 255, 0.035) 27px 28px),
+        repeating-radial-gradient(circle at 95% -10%, transparent 0 34px, rgba(255, 255, 255, 0.03) 35px 36px);
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
+
+    .hero__inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 0 0 1.5rem;
+      color: #cfe2d4;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 2.6rem;
+      height: 1px;
+      background: var(--gold);
+      flex: none;
+    }
+
+    .hero h1 {
+      max-width: 22ch;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.6vw, 3.5rem);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    .hero__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.9rem;
+    }
+
+    .chip {
+      padding: 0.35rem 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e8f2ea;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      backdrop-filter: blur(4px);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 3.5rem;
+      align-items: start;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 2rem;
+    }
+
+    .toc {
+      position: sticky;
+      top: 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 30px rgba(18, 51, 38, 0.05);
+    }
+
+    .toc__title {
+      margin: 0 0 0.9rem;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .toc ol {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: toc;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .toc li a {
+      display: flex;
+      gap: 0.65rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      color: var(--ink);
+      font-size: 0.9rem;
+      line-height: 1.35;
+      text-decoration: none;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .toc li a::before {
+      counter-increment: toc;
+      content: counter(toc, decimal-leading-zero);
+      flex: none;
+      padding-top: 0.12rem;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .toc li a:hover {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    main { min-width: 0; }
+
+    .section {
+      margin-bottom: 1.5rem;
+      padding: clamp(1.5rem, 3vw, 2.75rem);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 22px rgba(18, 51, 38, 0.04);
+      scroll-margin-top: 2rem;
+    }
+
+    .section:last-child { margin-bottom: 0; }
+
+    .section h2 {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      margin: 0 0 1.35rem;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.8rem);
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .section-num {
+      flex: none;
+      padding: 0.22rem 0.5rem;
+      border: 1px solid rgba(176, 125, 37, 0.35);
+      border-radius: 8px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-family: var(--sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    .section p {
+      margin: 0 0 1rem;
+      color: var(--body);
+    }
+
+    .section p:last-child { margin-bottom: 0; }
+
+    .project-title {
+      margin: 0;
+      color: var(--green-deep);
+      font-family: var(--serif);
+      font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+      line-height: 1.5;
+    }
+
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .steps li {
+      position: relative;
+      counter-increment: step;
+      padding: 1rem 1.1rem 1rem 3.5rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--body);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 1rem;
+      top: 1rem;
       display: grid;
       place-items: center;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: #f4f7f4;
-      color: #1d2b22;
-      padding: 2rem;
+      width: 1.7rem;
+      height: 1.7rem;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1;
     }
-    main {
-      max-width: 42rem;
-      width: 100%;
-      background: #fff;
-      border: 1px solid #dbe5dd;
-      border-radius: 16px;
-      padding: 3rem 2.5rem;
-      box-shadow: 0 12px 40px rgba(29, 43, 34, 0.08);
+
+    .results {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.9rem;
     }
-    .badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #2f6b45;
-      background: #e7f2ea;
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      margin-bottom: 1.25rem;
+
+    .results li {
+      position: relative;
+      padding-left: 1.8rem;
+      color: var(--body);
     }
-    h1 { margin: 0 0 0.75rem; font-size: clamp(1.75rem, 4vw, 2.5rem); }
-    p { margin: 0 0 1rem; line-height: 1.65; color: #425447; }
-    footer { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #e6ede8; font-size: 0.9rem; }
-    a { color: #2f6b45; }
+
+    .results li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.58em;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 4px rgba(176, 125, 37, 0.14);
+    }
+
+    .org-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.1rem;
+      padding: 1.25rem;
+      background: linear-gradient(135deg, var(--green-soft), var(--surface));
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .org-card__mark {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .org-card p {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .org-card strong {
+      display: block;
+      margin-bottom: 0.15rem;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem 3rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .site-footer p { margin: 0; }
+
+    @media (max-width: 880px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-top: 2rem;
+      }
+
+      .toc { position: static; }
+
+      .toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 560px) {
+      .toc ol { grid-template-columns: 1fr; }
+
+      .hero { padding-bottom: 3.5rem; }
+
+      .steps li { padding-left: 3.25rem; }
+    }
+
     @media (prefers-color-scheme: dark) {
-      body { background: #121814; color: #e8efe9; }
-      main { background: #1a231d; border-color: #2b3a30; }
-      p { color: #b7c6bb; }
-      footer { border-color: #2b3a30; }
-      .badge { background: #22362a; color: #8fd3a8; }
-      a { color: #8fd3a8; }
+      :root {
+        --paper: #0e1511;
+        --surface: #151f19;
+        --card: #1a2720;
+        --ink: #e9f1eb;
+        --body: #c2d0c6;
+        --muted: #9aada0;
+        --line: #2b3b31;
+        --green: #7cc79a;
+        --green-deep: #e2f3e7;
+        --green-soft: #1d2f24;
+        --gold: #d9b465;
+        --gold-soft: #2b2417;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      .hero {
+        background:
+          radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.06), transparent 42%),
+          radial-gradient(circle at 88% 0%, rgba(217, 180, 101, 0.18), transparent 38%),
+          linear-gradient(135deg, #081810 0%, #0f2a1d 55%, #16422e 100%);
+      }
+
+      .steps li::before { color: #0e1511; }
+
+      .org-card__mark { color: #0e1511; }
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+
+      .hero {
+        padding: 1.5rem 0;
+        background: #fff;
+        color: #000;
+      }
+
+      .hero::after,
+      .toc,
+      .skip-link { display: none; }
+
+      .eyebrow { color: #333; }
+
+      .layout {
+        display: block;
+        padding: 1.5rem 0;
+      }
+
+      .section {
+        break-inside: avoid;
+        box-shadow: none;
+        border-color: #ccc;
+        margin-bottom: 1rem;
+      }
+
+      .chip { border-color: #999; color: #000; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">Sənədləşmə</span>
-    <h1>EcoRisks Qarabağ</h1>
-    <p>Bu sayt Ekoloji Riskler layihəsinin sənədləşməsi üçün hazırlanır.</p>
-    <p>Sənədlər tezliklə burada yerləşdiriləcək.</p>
-    <footer>
-      <a href="https://github.com/turkanarcgis-blip/ekorisks-qarabag">GitHub deposu</a>
-    </footer>
-  </main>
+  <a class="skip-link" href="#main">Məzmuna keç</a>
+
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">Birgə elmi tədqiqat layihəsi</p>
+      <h1>Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi</h1>
+      <div class="hero__chips" aria-label="Layihənin əsas mövzuları">
+        <span class="chip">Süni intellekt</span>
+        <span class="chip">Məsafədən zondlama</span>
+        <span class="chip">ArcGIS</span>
+        <span class="chip">Landsat və Sentinel-2</span>
+        <span class="chip">Ekoloji risk</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Mündəricat">
+      <p class="toc__title">Mündəricat</p>
+      <ol>
+        <li><a href="#ad">Layihənin adı</a></li>
+        <li><a href="#meqsed">Məqsəd və qısa məzmun</a></li>
+        <li><a href="#fealiyyetler">Konkret fəaliyyətlər</a></li>
+        <li><a href="#netijeler">Gözlənilən nəticələr</a></li>
+        <li><a href="#mesul">Məsul müəssisə</a></li>
+      </ol>
+    </aside>
+
+    <main id="main">
+      <section class="section" id="ad">
+        <h2><span class="section-num">01</span>Layihənin adı</h2>
+        <p class="project-title">Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi</p>
+      </section>
+
+      <section class="section" id="meqsed">
+        <h2><span class="section-num">02</span>Layihənin məqsədi və qısa məzmunu</h2>
+        <p>Layihənin əsas məqsədi süni intellekt, məsafədən zondlama və ArcGIS metodlarından istifadə etməklə, peyk təsvirləri əsasında təbii və antropogen landşaftların sərhədlərini avtomatik müəyyənləşdirmək, antropogen təsirlər nəticəsində yaranmış seliteb, texnogen, aqrolandşaftların ekocoğrafi şəraitini qiymətləndirmək, onların yarada biləcəkləri risk və təhlükələri araşdırmaqdır. Tədqiqat ilk dəfə olaraq işğaldan əvvəl, işğal müddətində və işğaldan sonrakı dövrlərdə fərqli antropogen mühitlərin müqayisəli təhlilini əhatə edəcəkdir.</p>
+        <p>Tədqiqatda əsas məlumat mənbəyi ədəbiyyat, fond, kartoqrafik materiallar, o cümlədən peyk şəkilləridir. Geoloji, geomorfoloji, iqlim məlumatları həmçinin Rəqəmsal Yüksəklik Modeli əsasında sel, sürüşmə, uçqun, qar uçqunu və s. kimi təhlükəli təbiət hadisələri qiymətləndiriləcəkdir. Bununla yanaşı Landsat (Landsat 5 TM, Landsat 8 OLI və Landsat 9 OLI) və Sentinel-2 peyk təsvirləri vasitəsilə əsas baza 1990-cı il götürməklə, işğaldan öncə, işğal zamanı və işğaldan sonrakı dövrlərin 30 m dəqiqliklə tarixi dəyişiklikləri, Sentinel-2 peyk şəkillərindən 10 m dəqiqliklə bitki örtüyü, tikinti və su dəyişiklikləri təhlil ediləcəkdir.</p>
+        <p>Təbii və antropogen landşaftların sərhədlərinin ilkin ayrılması üçün ağ-qara, multispektral şəkillərdən və müvafiq indekslərin təhlillərindən istifadə ediləcək, təbii landşaftlarda yarada biləcək təsirlər də öyrəniləcəkdir. Müxtəlif risk faktorları olan (sel, sürüşmə, meşə itkisi, meşənin və çayların antropogen yüklənmə dərəcəsi, dağ-mədən sənayesi və s.) çəki əmsallarından təhlil edilərək əldə olunan nəticələr uyğunlaşdırıldıqdan sonra bütün göstəricilər Weighted Overlay funksiyası ilə təhlil edilərək “Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarının ekosistemlərinin ekoloji risk və təhlükə” xəritəsi tərtib ediləcəkdir.</p>
+      </section>
+
+      <section class="section" id="fealiyyetler">
+        <h2><span class="section-num">03</span>Həyata keçirilməsi nəzərdə tutulan konkret fəaliyyətlər</h2>
+        <ol class="steps">
+          <li>Tədqiqat sahəsi üçün tarixi (inkişafdan əvvəlki), inkişaf dövrləri və müasir kartoqrafik materialların, statistik məlumatların, hidrometeoroloji göstəricilərin və mövcud ətraf mühit hesabatlarının vahid rəqəmsal məlumat bazasında toplanması.</li>
+          <li>Sentinel, Landsat (Landsat 5 TM, Landsat 8 OLI və Landsat 9 OLI) peyk təsvirlərinə əsaslanaraq uzunmüddətli dəyişikliklərin monitorinqi (dəyişikliyin aşkarlanması). Xüsusilə, SAVI (bitki örtüyünün tənzimləmə indeksi), NDMI (Normallaşdırılmış Fərq Rütubət İndeksi), NDWI (Normallaşdırılmış Fərq Su İndeksi), NDVI (Normallaşdırılmış Fərq Bitki İndeksi), NDBI (Normallaşdırılmış Tikinti İndeksi), LST (Yer səthinin temperaturu) və torpaq istifadəsi dəyişikliyi dinamikasının hesablanması.</li>
+          <li>Qanunsuz mədən sahələrinin (məsələn, Söyüdlü, Vejnəli və s.), yandırılmış və məhv edilmiş meşələrin, məhv edilmiş infrastrukturun coğrafi informasiya sistemlərində (ArcGIS/QGIS) dəqiq koordinatları ilə xəritələşdirilməsi.</li>
+          <li>Toplanan məlumatlara əsasən torpaq eroziyası, sürüşmə zonaları, səhralaşma riski və biomüxtəlifliyin itirilməsinin rəqəmsallaşdırılması.</li>
+          <li>Əldə olunan bütün göstəricilər təhlil edildikdən sonra çox aşağı, aşağı, orta, yüksək və kritik ekoloji risk ərazilərinin müəyyən edilməsi.</li>
+        </ol>
+      </section>
+
+      <section class="section" id="netijeler">
+        <h2><span class="section-num">04</span>Gözlənilən nəticələr</h2>
+        <ul class="results">
+          <li>Şərqi Zəngəzur və Qarabağ iqtisadi rayonlarının inkişafı və bərpasından əvvəlki dövrləri əhatə edən peyk görüntüləri, topoqrafik o cümlədən tematik xəritələri özündə birləşdirən strukturlaşdırılmış rəqəmsal verilənlər bazasının yaradılması.</li>
+          <li>Meşələrin deqradasiyasını (NDVI dinamikası, SAVI (bitki örtüyünün tənzimləmə indeksi), NDMI (Normallaşdırılmış Fərq Rütubət İndeksi)), su hövzələrinin çirklənmə səviyyələrini (NDWI və hidrokimyəvi analiz), qanunsuz mədən sahələrini, torpaq eroziyasını və sürüşmə zonalarını əks etdirən tematik GIS xəritələrinin tərtibi.</li>
+          <li>Rəqəmsal göstəricilərdən istifadə edərək təbii landşaft dəyişikliklərinin, meşə itkisinin, kənd təsərrüfatı və infrastruktur təzyiqinin məkan-zaman dinamikasının müəyyən edilməsi.</li>
+          <li>Torpaq və suyun çirklənməsi ssenarilərinin, eroziya, sürüşmə potensialının və biomüxtəlifliyin bərpa potensialının analitik qiymətləndirilməsi.</li>
+          <li>Ekoloji kritik risk zonalarında bərpa işləri, meşəsalma və dayanıqlı infrastrukturun planlaşdırılması üçün dövlət müəssisələrinə elmi əsaslandırılmış rəqəmsal bazanın təqdim edilməsi.</li>
+        </ul>
+      </section>
+
+      <section class="section" id="mesul">
+        <h2><span class="section-num">05</span>Layihənin hazırlanması və həyata keçirilməsi üzrə məsul müəssisə (təşkilat)</h2>
+        <div class="org-card">
+          <span class="org-card__mark" aria-hidden="true">BDU</span>
+          <p>
+            <strong>Bakı Dövlət Universiteti</strong>
+            Ekologiya və torpaqşünaslıq fakültəsi<br>
+            Coğrafi ekologiya kafedrası
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>Birgə elmi tədqiqat layihəsi · EcoRisks Qarabağ</p>
+    <p>Bakı Dövlət Universiteti</p>
+  </footer>
 </body>
 </html>
