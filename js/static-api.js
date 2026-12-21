@@ -402,7 +402,7 @@
         return reportPayload(weights);
       default:
         if (path.startsWith("/api/locales/")) {
-          return loadJSON(`data/locales/${path.split("/").pop()}.json`);
+          return loadJSON(`data/locales/${path.split("/").pop()}.json?v=20261221`);
         }
         throw new Error(`Unknown static endpoint: ${path}`);
     }

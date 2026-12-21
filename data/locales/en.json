@@ -115,5 +115,9 @@
   "openMap": "Show on map",
   "risk": "risk",
   "layerValue": "Layer value",
-  "noSelection": "No selection"
+  "noSelection": "No selection",
+  "aboutDisclaimer": "This site is an MVP demonstration of a research project and is not an official Baku State University portal. The site does not collect personal data and requires no login or registration.",
+  "exportNote": "GeoJSON and CSV are data files (not software). The site does not collect personal data.",
+  "exportGeoData": "GeoJSON data",
+  "exportCsvData": "CSV data"
 }

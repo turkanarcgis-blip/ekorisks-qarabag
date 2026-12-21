@@ -115,5 +115,9 @@
   "openMap": "Xəritədə göstər",
   "risk": "risk",
   "layerValue": "Qat dəyəri",
-  "noSelection": "Seçim yoxdur"
+  "noSelection": "Seçim yoxdur",
+  "aboutDisclaimer": "Bu sayt tədqiqat layihəsinin MVP nümayişidir və Bakı Dövlət Universitetinin rəsmi portalı deyil. Sayt şəxsi məlumat toplamır, giriş və ya qeydiyyat tələb etmir.",
+  "exportNote": "GeoJSON və CSV məlumat fayllarıdır (proqram təminatı deyil). Sayt şəxsi məlumat toplamır.",
+  "exportGeoData": "GeoJSON məlumatı",
+  "exportCsvData": "CSV məlumatı"
 }

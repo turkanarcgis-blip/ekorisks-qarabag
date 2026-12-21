@@ -6,7 +6,7 @@
   <title>Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risk və təhlükələrin rəqəmsal tədqiqi — EkoRisk Qarabağ</title>
   <meta name="description" content="Qarabağ və Şərqi Zəngəzur iqtisadi rayonlarında antropogen transformasiyanın yaratdığı ekoloji risklərin rəqəmsal tədqiqi — MVP">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <div class="app">
@@ -283,11 +283,13 @@
           <p class="page-sub" id="reportMeta">—</p>
         </div>
         <div class="page-actions">
-          <a class="btn btn-ghost" id="btnGeoJson" href="#" role="button" data-i18n="exportGeo">GeoJSON</a>
-          <a class="btn btn-ghost" id="btnCsvReport" href="#" role="button" data-i18n="exportCsv">CSV</a>
+          <a class="btn btn-ghost" id="btnGeoJson" href="#" role="button" type="application/geo+json" data-i18n="exportGeoData">GeoJSON məlumatı</a>
+          <a class="btn btn-ghost" id="btnCsvReport" href="#" role="button" type="text/csv" data-i18n="exportCsvData">CSV məlumatı</a>
           <button class="btn btn-primary" id="btnPrint" type="button" data-i18n="print">Çap / PDF</button>
         </div>
       </div>
+
+      <p class="fineprint report-export-note" data-i18n="exportNote">GeoJSON və CSV məlumat fayllarıdır (proqram təminatı deyil). Sayt şəxsi məlumat toplamır.</p>
 
       <div class="report-kpis" id="reportKpis"></div>
       <div class="report-body" id="reportBody"></div>
@@ -317,6 +319,7 @@
       <div class="card about-card" id="aboutMethodsCard"></div>
       <div class="card about-card" id="aboutPhasesCard"></div>
       <p class="about-note" data-i18n="aboutMvpNote">Bu MVP layihə təsvirindəki iş axınını sintetik məlumatlar üzərində nümayiş etdirir; tam tədqiqatda Landsat və Sentinel-2 məlumatları real olaraq emal olunur.</p>
+      <p class="about-note" data-i18n="aboutDisclaimer">Bu sayt tədqiqat layihəsinin MVP nümayişidir və Bakı Dövlət Universitetinin rəsmi portalı deyil. Sayt şəxsi məlumat toplamır, giriş və ya qeydiyyat tələb etmir.</p>
     </section>
 
   </main>
@@ -331,7 +334,7 @@
 <script src="vendor/leaflet/leaflet.js"></script>
 <script src="vendor/chart.umd.min.js"></script>
 <script src="js/config.js"></script>
-<script src="js/static-api.js"></script>
+<script src="js/static-api.js?v=10"></script>
 <script src="js/app.js?v=9"></script>
 </body>
 </html>

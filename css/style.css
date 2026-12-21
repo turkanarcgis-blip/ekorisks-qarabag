@@ -603,6 +603,7 @@ h2 { font-size: 13px; margin: 0; font-weight: 600; letter-spacing: 0.02em; }
 .muted { color: var(--muted); }
 .mono { font-family: var(--mono); }
 .fineprint { font-size: 10.5px; color: var(--muted-2); margin: 12px 0 0; line-height: 1.5; }
+.report-export-note { margin: -4px 0 14px; max-width: 980px; }
 
 /* ---------------- model ---------------- */
 
